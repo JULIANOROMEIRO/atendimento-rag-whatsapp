@@ -11,22 +11,28 @@ Equipes de atendimento recebem as mesmas duvidas sobre contratos, manuais e PDFs
 
 - Recebe e envia mensagens no WhatsApp (Meta Cloud API / provedores de mensageria).
 - Recupera trechos relevantes de documentos com **RAG** (embeddings + busca hibrida).
-- Gera resposta com LLM (OpenAI), usando historico da conversa e trechos recuperados.
-- Painel de atendimento com historico conversacional.
-- Handoff para atendente humano quando o caso sai do escopo.
+- Gera resposta com LLM (OpenAI/Azure), usando historico da conversa e trechos recuperados.
+- Painel de atendimento com historico conversacional e handoff humano.
 - Gate de assunto sensivel: nao inventa resposta fora da base e aciona o fluxo humano.
+
+## Aurora — command center multiagente (mesmo app)
+
+Camada gerencial sobre o atendimento:
+
+- Agentes especialistas (Visita Tecnica, Agendamento, HSM, Atendimento, RAG, SQL, Tarefas).
+- **Deepgram** (STT): microfone no HUD → transcript pt-BR → turno do agente.
+- **ElevenLabs** (TTS, eleven_flash_v2_5): VOZ ON fala o resumo curto; detalhe no PDF/Excel. Fallback Azure Speech.
+- Chat-to-SQL read-only, relatorios PDF/Excel, saude HSM, tarefas agendadas com aviso WhatsApp.
 
 ## Stack
 
-**Uso pratico:** Python · FastAPI · OpenAI · LangChain · embeddings · PostgreSQL (pgvector) · WhatsApp
-
-**Conhecimento basico usado no projeto:** Pinecone (alternativa de indice vetorial)
+**Uso pratico:** Python · FastAPI · Azure OpenAI · LangChain · embeddings · PostgreSQL · WhatsApp · Deepgram · ElevenLabs
 
 ## Aprendizados
 
-- RAG so funciona bem com recorte de assunto e historico controlado — nao e "jogar o PDF no prompt".
+- RAG so funciona bem com recorte de assunto e historico controlado.
 - Handoff e gate de assunto sao tao importantes quanto a qualidade da recuperacao.
-- Webhook + idempotencia evitam resposta duplicada no WhatsApp.
+- Voz (Deepgram + ElevenLabs) acelera a supervisao sem misturar com o canal do cliente no WhatsApp.
 
 ## Contato
 
